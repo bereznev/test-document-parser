@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+
+echo "Starting memcached..."
+memcached -u www-data -m 128 -p 11211 -d
+
+echo "Starting PHP-FPM..."
+exec php-fpm
